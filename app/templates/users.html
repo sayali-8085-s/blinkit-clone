@@ -1,0 +1,27 @@
+{% extends 'home.html' %}
+{% block title %}profile{% endblock %}
+{% load static %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/style.css' %}"> 
+{% endblock %}
+{% block content %}
+<div class="users-dashboard">
+  <div class="dashboard-header">
+    <h2>Welcome {{ userdata.adminname }}</h2>
+    <p>Your Coustomer ID: <strong>{{ userdata.id }}</strong></p>
+ {% comment %} <img src="{{userdata.emp_image.url}}" alt="profile" style="width: 50px; height: 50px;">  {% endcomment %}
+  </div>
+
+  <div class="users-info">
+    <h3>Your Profile Details</h3>
+    <ul>
+      <li><strong>Name:</strong> {{ userdata.adminname }}</li>
+      <li><strong>Email:</strong> {{ userdata.adminemail }}</li>
+      <li><strong>Contact:</strong> {{ userdata.admincontact }}</li>
+      <li><strong>Date Of Birth:</strong> {{ userdata.admindob }}</li>
+      <li><strong>Gender:</strong> {{ userdata.admingender }}</li>
+    </ul>
+  </div>
+
+  
+</div>
+{% endblock %}

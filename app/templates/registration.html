@@ -1,0 +1,38 @@
+{% extends 'home.html' %}
+{% load static %}
+{% block content %}
+
+<h2 class="keyregister" style="text-align: center; color: red;">{{key}}</h2>
+<form action="{% url 'register' %}" method="post" enctype="multipart/form-data">
+
+    {% csrf_token %}
+   <label for="username">Name:</label>
+   <!-- <input type="text" name="username" placeholder="Enter your name"> -->
+     <input type="text" name="username" id="username" placeholder="Enter your name" pattern="[A-Za-z]+" title="Please enter letters only" oninput="validateNameInput(this)">
+   <br> 
+   <label for="email">Email:</label>
+   <input type="email" name="email" placeholder="Enter your email" >
+   <br>
+   <label for="phone">Contact:</label>
+   <input type="tel" name="phone" pattern="[0-9]{10}" maxlength="10" placeholder="Enter your phone number">
+   <br>
+   <br>
+   <label for="dob">DOB:</label>
+   <input type="date" name="dob" min="2007-01-01">
+   <br>
+  
+   <label for="gender">Gender:</label>
+   <input type="radio" name="gender" value="male"> Male
+   <input type="radio" name="gender" value="female"> Female
+   <br>
+   <label for="password">Password:</label>
+   <input type="password" name="password">
+   <br>
+   <label for="password">Con_Password:</label>
+   <input type="password" name="cpassword">
+   <br>
+   <input type="submit" value="Submit">
+
+</form>
+
+{% endblock %}

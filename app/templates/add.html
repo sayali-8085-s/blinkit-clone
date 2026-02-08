@@ -1,0 +1,12 @@
+{% extends 'home.html' %}
+{% block content %}
+
+{% if adddate %}
+  {% for i in cart %}
+  {{i.product_image.url}}
+  {{i.bookname}}
+  {{i.bookprice}}
+  
+  {% endfor %}
+{% endif %}
+{% endblock %}

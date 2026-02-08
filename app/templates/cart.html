@@ -1,0 +1,140 @@
+{% extends "home.html" %}
+{% load static %}
+
+{% block title %} My Cart {% endblock %}
+
+{% block content %}
+<div class="cart-wrapper">
+    <div class="cart-items-section">
+        <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 20px;">
+            My Cart ({{ total_items|default:0 }})
+        </h2>
+        
+        {% if data %}
+        <div class="fruitspage">
+            {% for item in data %}
+            <div class="fruit-card">
+                <img src="{{ item.product.image.url }}" class="fruit-img">
+                <h5 class="fruit-content">{{ item.product.name }}</h5>
+                <h6 class="fruit-mrp">
+                    &#8377;{{ item.product.price }} <br>
+                    <strong>Qty: {{ item.quantity }}</strong><br>
+                    <span style="color: #666; font-size: 12px;">Sub: &#8377;{{ item.subtotal }}</span>
+                </h6>
+                
+                <form action="{% url 'remove' item.product.id %}" method="POST" style="margin-top: 10px;">
+                    {% csrf_token %}
+                    <button type="submit" class="remove-btn">REMOVE</button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div style="text-align:center; padding: 50px;">
+            <h3>Your cart is empty</h3>
+            <a href="{% url 'fruits' %}" class="checkout-btn" style="display:inline-block; width:auto; padding: 10px 30px;">Shop Now</a>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if data %}
+    <div class="bill-summary">
+        <h3>Bill Details</h3>
+        <div class="bill-row">
+            <span>Item Total</span>
+            <span>&#8377; {{ total }}</span>
+        </div>
+        <div class="bill-row">
+            <span>Delivery Fee</span>
+            <span style="color: #0c831f; font-weight: bold;">FREE</span>
+        </div>
+        <div class="bill-row" style="margin-top: 15px; font-weight: 800; font-size: 16px; border-top: 1px solid #eee; padding-top: 15px;">
+            <span>Grand Total</span>
+            <span>&#8377; {{ total }}</span>
+        </div>
+
+        
+        <!-- <a href="#" class="checkout-btn">Proceed to Pay</a> -->
+         <form action="{% url 'payment' %}" method="post">
+    {% csrf_token %}
+    <input type="hidden" name="total" value="{{ total }}">
+    {% if not payment %}
+        <button type="submit" class="checkout-btn">Proceed To Pay ₹{{ total }}</button>
+    {% endif %}
+</form>
+
+{% if payment %}
+    <form action="{% url 'payment-status' %}" method="POST" id="razorpay-form">
+        {% csrf_token %}
+        <script
+            src="https://checkout.razorpay.com/v1/checkout.js"
+            data-key="rzp_test_pr99iascS1WRtU"
+            data-amount="{{ payment.amount }}"
+            data-currency="INR"
+            data-order_id="{{ payment.id }}"
+            data-name="Blinkit Clone"
+            data-description="Order Payment"
+            data-image="https://your-logo-url.com/logo.png" 
+            data-prefill.name="{{ request.user.username }}"
+            data-prefill.email="{{ request.user.email }}"
+            data-theme.color="#0c831f">
+        </script>
+        <input type="hidden" custom="Hidden Element" name="hidden">
+    </form>
+
+    <script type="text/javascript">
+        // Ye script automatically Razorpay ka popup khol degi
+        window.onload = function(){
+            document.querySelector('.razorpay-payment-button').click();
+        };
+    </script>
+{% endif %}
+
+
+
+    </div>
+
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    
+    
+    <a href="{% url 'home' %}" style="color: #0c831f; text-decoration: none; font-weight: 600; font-size: 14px;">
+        + Add more items
+    </a>
+</div>
+
+
+
+    {% endif %}
+</div>
+
+<style>
+/* Remove Button Design */
+.remove-btn {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #ff3232;
+    color: #ff3232;
+    padding: 6px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.remove-btn:hover {
+    background: #ff3232;
+    color: #fff;
+}
+
+/* Rest of your styles */
+.cart-wrapper { display: flex; max-width: 1100px; margin: 30px auto; gap: 20px; align-items: flex-start; padding: 0 15px; }
+.cart-items-section { flex: 2; background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #eee; }
+.fruitspage { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
+.fruit-card { border: 1px solid #f2f2f2; padding: 10px; border-radius: 12px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; background: #fff; }
+.fruit-img { width: 100%; height: 110px; object-fit: contain; }
+.bill-summary { flex: 1; background: #fff; padding: 20px; border-radius: 12px; position: sticky; top: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #eee; }
+.bill-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; color: #444; }
+.checkout-btn { display: block; background: #0c831f; color: #fff; text-align: center; padding: 14px; border-radius: 8px; font-weight: 700; margin-top: 20px; text-decoration: none; border: none; width: 100%; }
+</style>
+{% endblock %}

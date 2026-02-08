@@ -1,0 +1,130 @@
+{% extends 'home.html' %}
+{% load static %}
+{% block title %} AdminPage {% endblock %}
+{% block content %}
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>Admin Panel</h2>
+      <ul>
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="{% url 'alldata' %}"> All Users</a></li>
+        <li><a href="{% url 'firstfive' %}">FirstFive</a></li>
+        <li><a href="{% url 'lastfive' %}">Lastfive</a></li>
+        <li><a href="{% url 'home' %}">Logout</a></li>
+      </ul>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+      <header>
+        <h1>Welcome to the Admin Dashboard</h1>
+      </header>
+
+
+      {% comment %} edit delete form {% endcomment %}
+      
+{% if data %}
+<div class="editdataform">
+    
+    <h1 class="editdatah1">EDIT DATA</h1>
+     <form action="{% url 'aman' jatin=data.id %}" method="post">{% comment %} ye function ka name kuchh bhi de skte hai {% endcomment %}
+        {% csrf_token %}
+        <label for="name">Name</label>
+        <input type="text" name="name" class="editdataname" value="{{data.adminname}}"><br><br>
+        <label for="email">Email</label>
+        <input type="email" name="email"  value="{{data.adminemail}}" class="editdataemail"><br><br>
+        <label for="contact">Contact</label>
+        <input type="number" value="{{data.admincontact}}" class="editdatacontact" ><br><br>
+        <label for="dob">Dob</label>
+        <input type="date" value="{{data.admindob}}" class="editdatadob"><br><br>
+        <!-- <label for="Gender">Gender</label>
+        <input type="radio" value="{{data.admingender}}" class="editdatagender">Male<br><br>
+        <input type="radio" value="{{data.admingender}}" class="editdatagender">Female<br><br> -->
+        <label>Gender</label><br>
+<input type="radio" name="gender" value="Male" class="editdatagender" id="male">
+<label for="male">Male</label>
+<input type="radio" name="gender" value="Female" class="editdatagender" id="female">
+<label for="female">Female</label><br>
+        <input type="submit" class="editdatasubmit">
+    </form>
+</div>
+{% endif %}
+
+      <!-- Table -->
+      {% if key %}
+{% comment %} search box {% endcomment %}
+<div class="searchbox">
+<form action="{% url 'search' %}" method="post">
+  {% csrf_token %}
+<label for="search">Search</label>
+<input type="text" name="search" class="searchinput" placeholder="Search" value="{{x}}">
+<div class="searchsubmit">
+<input type="submit" class="searchsubmit">
+</div>
+</form>
+</div>
+
+      <section class="table-section">
+        
+        <!-- <h2>Data Table</h2> -->
+         
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Contact</th>
+              <th>Dob</th>
+              <th>Gender</th>
+              <th>Password</th>
+              <th>Edit</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
+
+               {% for i in key %}
+
+          <tbody>
+            
+        <tr>
+
+          <td>{{ forloop.counter }}</td>
+          {% comment %} <td>{{ i.id}}</td> {% endcomment %}
+          <td>{{i.adminname}}</td>
+          <td>{{i.adminemail}}</td>
+          <td>{{i.admincontact}}</td>
+          <td>{{i.admindob}}</td>
+          <td>{{i.admingender}}</td>
+          <td>{{i.adminpass}}</td>
+          <td><a href="{% url 'edit' pk=i.id %}" class="editbtn">Edit</a></td>
+          <td><a href="{% url 'delete' pk=i.id %}" class="deletebtn">Delete</a></td>
+        </tr> 
+       
+          </tbody>
+          {% endfor %}
+        </table>
+      </section>
+    
+
+      {% else %}
+
+      {% comment %} <form action=" {% url 'addproduct' %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div>
+          <label for="">Product Name</label> <input type="text" name="product_name">
+          <label for="">Product Price</label> <input type="text" name="product_price">
+          <label for="">Product Image</label> <input type="file" name="product_image" accept="image/*" >
+          <button type="submit">Submit</button>
+        </div>
+      </form> {% endcomment %}
+
+
+      {% endif %}
+
+
+    </div>
+  </div>
+
+{% endblock %}

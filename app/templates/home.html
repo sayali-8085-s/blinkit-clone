@@ -1,0 +1,290 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><img src="{% static 'images/blinkitlogo.webp' %}" alt="" class="blinkitlogoimg"> {% block title %}</a>Everything Delivered in minutes{% endblock  %}</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    {% block css %} <link rel="stylesheet" href="{% static 'css/style.css' %}">{% endblock %}
+</head>
+<body>
+
+    <!-- Navbar Section -->
+    <nav class="navbar">
+     
+        {% if admmin %}
+        <div class="navbar-logo">
+            <a href="{% url 'addlanding' %}"><img src="{% static 'images/blinkitlogo.webp' %}" alt="" class="blinkitlogoimg"></a>
+            
+        </div>
+       
+        <div class="navbar-links">
+            <ul>
+             
+
+                <li><a href="{% url 'addlanding' %}" class="nav-item"><i class="fas fa-home"></i>Home</a></li>
+                <li><a href="{% url 'home' %}" class="nav-item"><i class="fas fa-sign-in-alt"></i>Logout</a></li>
+                
+
+            </ul>
+        </div>
+           
+
+        <div class="navbar-toggle" onclick="toggleNavbar()">
+            <i class="fas fa-bars"></i>
+        </div>
+        {% elif userdata %}
+          
+        <div class="navbar-logo" >
+              
+            <a href="{% url 'landing' pk=userdata.id %}"><img src="{% static 'images/blinkitlogo.webp' %}" alt="" class="blinkitlogoimg"></a>
+
+        </div>
+
+         <h2>Welcome,{{ userdata.adminname }}</h2>
+
+        <div class="navbar-links">
+             
+            <ul>
+                
+               <li>
+                 <form action="{% url 'search_products' %}" method="GET" class="search-form-clean">
+                  <div class="search-box1">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" name="q" placeholder='Search "chips", "milk" or "fruits"'>
+                    </div>
+                  </form>
+                 </li>
+                <li><a href="{% url 'landing' pk=userdata.id %}" class="nav-item"><i class="fas fa-home"></i>Home</a></li>
+                <li><a href="{% url 'users' pk=userdata.id %}">Profile</a></li>
+                <li><a href="{% url 'logout' %}" class="nav-item"><i class="fas fa-sign-in-alt"></i>Logout</a></li>
+                <li><div class="cart-nav-box" style="background: #0c831f; color: white; padding: 1px 2px; border-radius: 8px;">
+                 <a href="{% url 'card_page' %}" style="color: white; text-decoration: none; font-weight: bold; width: 10px;">
+                 🛒 {{ total_items}}
+                 </a>
+                 </div></li>    
+
+
+
+</ul>
+        </div>
+        <div class="navbar-toggle" onclick="toggleNavbar()">
+            <i class="fas fa-bars"></i>
+        </div>
+        {% else %}
+        
+        <div class="navbar-logo">
+            <a href="/"><img src="{% static 'images/blinkitlogo.webp' %}" alt="" class="blinkitlogoimg"></a>
+        </div>
+        <div class="navbar-links">
+            <ul>
+                <li><a href="{% url 'home' %}" class="nav-item"><i class="fas fa-home"></i>Home</a></li>
+                <li><a href="{% url 'registration' %}">Registration</a></li>
+                <li><a href="{% url 'login' %}" class="nav-item"><i class="fas fa-sign-in-alt"></i>Login</a></li>
+        
+            </ul>
+        </div>
+        <div class="navbar-toggle" onclick="toggleNavbar()">
+            <i class="fas fa-bars"></i>
+        </div>
+      {% endif %}
+
+
+     
+    </nav>
+
+        {% block content %}
+        
+    <div class="bannerimg">
+       <a href="{% url 'paan' %}" ><img src="{% static 'images/firstbanner.webp' %}" alt=""></a>
+        
+    </div>
+
+    <div class="secondbanner" >
+    <div class="pharmacy">
+             <a href="{% url 'pharma' %}"> <img src="{% static 'images/banner1.jpg' %}" alt=""></a>
+    </div>
+    <div class="petcare">
+        <a href="{% url 'petcare' %}"><img src="{% static 'images/banner2.avif' %}" alt=""></a>
+        
+    </div>
+    <div class="diaper">
+          <a href="{% url 'baby' %}"> <img src="{% static 'images/banner3.avif' %}" alt=""></a>
+    </div>
+
+    </div>
+
+    <div class="allproduct">
+       
+        <div class="paan">
+            <a href="{% url 'paan' %}"><img src="{% static 'images/paancorner.avif' %}" alt="" class="paanimg">
+            
+            </a>
+        </div>
+        <div class="snaks">
+            <a href="{% url 'snacks' %}"><img src="{% static 'images/snaks.avif' %}" alt="" class="snaksimg">
+            
+            </a>
+        </div>
+        <div class="sweettooth">
+            <a href=""><img src="{% static 'images/sweettooth.avif' %}" alt="" class="sweettoothimg">
+            
+            </a>
+        </div>
+        <div class="orgini">
+            <a href=""><img src="{% static 'images/orgini.avif' %}" alt="" class="orginiimg"></a>
+        </div>
+        <div class="fruits">
+            <a href="{% url 'fruits' %}"><img src="{% static 'images/fruits.avif' %}" alt="" class="fruitsimg">
+            </a>
+        </div>
+
+        <div class="coldrinks">
+            <a href="{% url 'cold' %}"><img src="{% static 'images/colddrinks.avif' %}" alt="" class="coldrinksimg">
+            </a>
+        </div>
+        <div class="attarice">
+            <a href="{% url 'aata' %}"><img src="{% static 'images/attarice.avif' %}" alt="" class="attariceimg">
+            </a>
+        </div>
+        <div class="babycare">
+            <a href="{% url 'baby' %}"><img src="{% static 'images/babycare.avif' %}" alt="" class="babycareimg">
+            </a>
+        </div>
+        <div class="bakerybiscuits">
+            <a href=""><img src="{% static 'images/bakerybiscuits.avif' %}" alt="" class="bakerybiscuitsimg">
+            </a>
+        </div>
+        <div class="breakfast">
+            <a href=""><img src="{% static 'images/breakfast.avif' %}" alt="" class="breakfastimg">
+            </a>
+        </div>
+        <div class="dairy">
+            <a href="{% url 'dairy' %}"><img src="{% static 'images/dairy.avif' %}" alt="" class="dairyimg">
+            </a>
+        </div>
+
+        <div class="personal">
+            <a href="{% url 'pharma' %}"><img src="{% static 'images/personal.avif' %}" alt="" class="personalimg">
+            </a>
+        </div>
+        <div class="souses">
+            <a href=""><img src="{% static 'images/souses.avif' %}" alt="" class="sousesimg">
+            </a>
+        </div>
+
+         <div class="cleaning">
+            <a href=""><img src="{% static 'images/cleaning.avif' %}" alt="" class="cleaningimg">
+            </a>
+        </div>
+         <div class="tea">
+            <a href=""><img src="{% static 'images/tea.avif' %}" alt="" class="teaimg">
+            </a>
+        </div>
+        <!-- <div class="homeoffice">
+            <a href=""><img src="{% static 'images/homeoffice.avif' %}" alt="" class="homeofficeimg">
+            </a>
+        </div> -->
+        
+    </div>
+
+    <!-- dairy and egs section -->
+
+
+<h1 class="dairybreadeggs">Dairy, Bread & Eggs</h1>
+<div class="dairybreadeggsproducts">
+    {% for item in products %}
+    <div class="amulmilk">
+        <img src="{{ item.image.url }}" class="amulmilkimg">
+        <h6>{{ item.name }}</h6>
+        
+        {% if request.session.user_id %}
+            <form action="{% url 'add_to_cart' %}" method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="product_id" value="{{ item.id }}">
+                <button type="submit" class="amuladd">ADD</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}"><button class="amuladd">ADD</button></a>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+     <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- Left Section: Useful Links -->
+            <div class="footer-left">
+                <h4 style="color: greenyellow;">Useful Links</h4>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Security</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Partner</a></li>
+                    <li><a href="#">Franchise</a></li>
+                    <li><a href="#">Seller</a></li>
+                    <li><a href="#">Warehouse</a></li>
+                    <li><a href="#">Deliver</a></li>
+                    <li><a href="#">Resources</a></li>
+                    <li><a href="#">Recipes</a></li>
+                    <li><a href="#">Bistro</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">See All</a></li>
+                </ul>
+            </div>
+
+            <!-- Middle Section: Categories -->
+            <div class="footer-middle">
+                <h4 style="color: greenyellow;">Categories</h4>
+                <ul>
+                    <li><a href="#">Vegetables & Fruits</a></li>
+                    <li><a href="#">Dairy & Breakfast</a></li>
+                    <li><a href="#">Cold Drinks & Juices</a></li>
+                    <li><a href="#">Instant & Frozen Food</a></li>
+                    <li><a href="#">Tea, Coffee & Health Drinks</a></li>
+                    <li><a href="#">Bakery & Biscuits</a></li>
+                    <li><a href="#">Sweet Tooth</a></li>
+                    <li><a href="#">Atta, Rice & Dal</a></li>
+                    <li><a href="#">Dry Fruits, Masala & Oil</a></li>
+                    <li><a href="#">Paan Corner</a></li>
+                    <li><a href="#">Baby Care</a></li>
+                    <li><a href="#">Pharma & Wellness</a></li>
+                    <li><a href="#">Cleaning Essentials</a></li>
+                    <li><a href="#">Home & Office</a></li>
+                    <li><a href="#">Ice Creams & Frozen Desserts</a></li>
+                    <li><a href="#">Personal Care</a></li>
+                  
+                </ul>
+            </div>
+
+            <!-- Right Section: Social Media Links -->
+            <div class="footer-right">
+                <h4 style="color: greenyellow;">Follow Us</h4>
+                <ul class="social-links" >
+                    <li><a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f" style="color: blue;"></i></a></li>
+                    <li><a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram" style="color: blue;"></i></a></li>
+                    <li><a href="https://www.linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in" style="color: blue;"></i></a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom" style="color: blue;">
+            <p  style="color: blue;">&copy; 2025 Grocery Store. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+
+
+{% endblock %}
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+    <script src="{% static 'js/navbar.js' %}"></script>
+</body>
+</html>

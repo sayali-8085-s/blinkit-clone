@@ -1,0 +1,21 @@
+{% extends "home.html" %}
+{% load static %}
+{% block title %} Blinkit {% endblock %}
+{% block content %}
+<div class="fruitspage">
+    {% for item in products %}
+    <div class="fruit-card">
+        <img src="{{ item.image.url }}" alt="{{ item.name }}" class="fruit-img">
+        
+        <h5 class="fruit-content">{{ item.name }}</h5>
+        <h6 class="fruit-mrp"><span>&#8377;</span> MRP {{ item.price }}/kg</h6>
+        
+        <form action="{% url 'add_to_cart' %}" method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="product_id" value="{{ item.id }}">
+            <button type="submit" class="add-btn">ADD</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

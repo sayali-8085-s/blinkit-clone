@@ -1,0 +1,36 @@
+{% extends "home.html" %}
+{% block content %}
+
+<div class="container" style="padding: 20px;">
+    {% if query %}
+        <h4 style="margin-bottom: 20px;">Showing results for <b>"{{ query }}"</b></h4>
+        
+        {% if products %}
+            <div class="fruitspage"> {% for item in products %}
+                <div class="fruit-card">
+                    <div class="badge">{{ item.category }}</div>
+                    <img src="{{ item.image.url }}" class="fruit-img">
+                    <h5 class="fruit-content">{{ item.name }}</h5>
+                    <h6 class="fruit-mrp">&#8377;{{ item.price }}</h6>
+                    
+                    <form action="{% url 'add_to_cart' %}" method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="product_id" value="{{ item.id }}">
+                        <button type="submit" class="add-btn">ADD</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div style="text-align: center; padding: 50px;">
+                <img src="https://cdn-icons-png.flaticon.com/512/6134/6134065.png" width="100" style="opacity: 0.5;">
+                <h3 style="color: #666;">No results found for "{{ query }}"</h3>
+                <p>Try checking your spelling or use more general terms</p>
+            </div>
+        {% endif %}
+    {% else %}
+        <h3 style="text-align: center;">Please type something to search...</h3>
+    {% endif %}
+</div>
+
+{% endblock %}
